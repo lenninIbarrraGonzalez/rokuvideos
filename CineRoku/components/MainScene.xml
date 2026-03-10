@@ -11,18 +11,21 @@
             height="1080"
             color="#000000FF" />
 
+        <!-- Barra de categorías -->
+        <CategoryBar id="categoryBar" translation="[0, 0]" />
+
         <!-- Status label (loading / error) -->
         <Label
             id="statusLabel"
             text="Cargando películas..."
-            translation="[760, 500]"
+            translation="[760, 520]"
             width="400"
             horizAlign="center"
             color="#FFFFFFFF"
             font="font:MediumBoldSystemFont" />
 
-        <!-- Grid de películas -->
-        <MovieGrid id="movieGrid" />
+        <!-- Grid de películas (desplazado para dar espacio a CategoryBar) -->
+        <MovieGrid id="movieGrid" translation="[0, 55]" />
 
         <!-- Panel de detalle (oculto inicialmente) -->
         <MovieDetailPanel id="detailPanel" visible="false" />

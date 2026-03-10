@@ -2,23 +2,45 @@ sub init()
     m.movieGrid = m.top.FindNode("movieGrid")
     m.detailPanel = m.top.FindNode("detailPanel")
     m.statusLabel = m.top.FindNode("statusLabel")
+    m.categoryBar = m.top.FindNode("categoryBar")
+    m.videoPlayer = m.top.FindNode("videoPlayer")
 
     ' Observar selección del grid
     m.movieGrid.ObserveField("selectedMovie", "onMovieSelected")
+    m.movieGrid.ObserveField("loadMore", "onLoadMore")
 
-    m.videoPlayer = m.top.FindNode("videoPlayer")
+    ' Observar categoría seleccionada
+    m.categoryBar.ObserveField("selectedCategory", "onCategoryChanged")
+
+    ' Observar player
     m.detailPanel.ObserveField("playRequested", "onPlayRequested")
     m.videoPlayer.ObserveField("closePlayer", "onClosePlayer")
 
-    ' Crear y ejecutar tarea de fetch
-    m.fetchTask = CreateObject("roSGNode", "FetchMoviesTask")
-    ' IMPORTANTE: reemplaza con tu API Key de TMDb
-    m.fetchTask.apiKey = GetApiKey()
-    m.fetchTask.ObserveField("movieData", "onMoviesReady")
-    m.fetchTask.ObserveField("status", "onStatusChange")
-    m.fetchTask.control = "RUN"
+    m.currentPage = 1
+    m.currentCategory = "popular"
+
+    ' Cargar categoría inicial
+    loadCategory("popular", 1, false)
 
     m.movieGrid.SetFocus(true)
+end sub
+
+sub loadCategory(category as string, page as integer, append as boolean)
+    m.fetchTask = CreateObject("roSGNode", "FetchCategoryTask")
+    m.fetchTask.apiKey = GetApiKey()
+    m.fetchTask.category = category
+    m.fetchTask.page = page
+    m.fetchTask.ObserveField("movieData", "onMoviesReady")
+    m.fetchTask.ObserveField("status", "onStatusChange")
+    m.fetchTask.append = append
+    m.fetchTask.control = "RUN"
+end sub
+
+sub onCategoryChanged()
+    m.currentCategory = m.categoryBar.selectedCategory
+    m.currentPage = 1
+    m.movieGrid.content = invalid
+    loadCategory(m.currentCategory, 1, false)
 end sub
 
 sub onStatusChange()
@@ -29,14 +51,31 @@ sub onStatusChange()
     else if status = "done" then
         m.statusLabel.visible = false
     else if status = "error" then
-        m.statusLabel.text = "Error al cargar las películas. Verifica tu conexión y API Key."
+        m.statusLabel.text = "Error al cargar. Verifica tu conexión y API Key."
         m.statusLabel.visible = true
     end if
 end sub
 
 sub onMoviesReady()
     movieData = m.fetchTask.movieData
-    if movieData <> invalid then
+    if movieData = invalid then return
+
+    if m.fetchTask.append then
+        ' Agregar al contenido existente
+        existingContent = m.movieGrid.content
+        if existingContent <> invalid then
+            count = movieData.GetChildCount()
+            for i = 0 to count - 1
+                child = movieData.GetChild(i)
+                if child <> invalid then
+                    existingContent.AppendChild(child)
+                end if
+            end for
+            m.movieGrid.content = existingContent
+        else
+            m.movieGrid.content = movieData
+        end if
+    else
         m.movieGrid.content = movieData
         m.movieGrid.SetFocus(true)
     end if
@@ -69,12 +108,27 @@ sub onClosePlayer()
     end if
 end sub
 
+sub onLoadMore()
+    m.currentPage = m.currentPage + 1
+    m.statusLabel.text = "Cargando más..."
+    m.statusLabel.visible = true
+    loadCategory(m.currentCategory, m.currentPage, true)
+end sub
+
 function onKeyEvent(key as string, press as boolean) as boolean
     if press then
         if key = "back" then
             if m.detailPanel.visible then
                 m.detailPanel.visible = false
                 m.movieGrid.SetFocus(true)
+                return true
+            end if
+        else if key = "search" then
+            ' Búsqueda (Etapa 4)
+            return true
+        else if key = "up" then
+            if m.movieGrid.hasFocus() then
+                m.categoryBar.SetFocus(true)
                 return true
             end if
         end if

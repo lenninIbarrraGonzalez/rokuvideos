@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="CategoryBar" extends="Group">
+    <interface>
+        <field id="selectedCategory" type="string" value="popular" />
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/components/CategoryBar.brs" />
+
+    <children>
+        <Rectangle
+            id="barBg"
+            translation="[0, 0]"
+            width="1920"
+            height="50"
+            color="#1A1A1AFF" />
+
+        <!-- Category tab labels - positioned programmatically -->
+        <Label
+            id="tab0"
+            translation="[30, 10]"
+            width="200"
+            horizAlign="center"
+            font="font:MediumBoldSystemFont"
+            color="#FFFFFFFF"
+            text="Popular" />
+        <Label
+            id="tab1"
+            translation="[250, 10]"
+            width="230"
+            horizAlign="center"
+            font="font:MediumBoldSystemFont"
+            color="#888888FF"
+            text="Mejor Valoradas" />
+        <Label
+            id="tab2"
+            translation="[500, 10]"
+            width="190"
+            horizAlign="center"
+            font="font:MediumBoldSystemFont"
+            color="#888888FF"
+            text="Estrenos" />
+        <Label
+            id="tab3"
+            translation="[710, 10]"
+            width="170"
+            horizAlign="center"
+            font="font:MediumBoldSystemFont"
+            color="#888888FF"
+            text="Próximos" />
+
+        <!-- Focus indicator -->
+        <Rectangle
+            id="focusBar"
+            translation="[30, 46]"
+            width="200"
+            height="4"
+            color="#E50914FF" />
+    </children>
+</component>
