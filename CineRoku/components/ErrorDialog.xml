@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="ErrorDialog" extends="Group">
+    <interface>
+        <field id="errorMessage" type="string" onChange="onErrorMessageChange" />
+        <field id="retryRequested" type="boolean" value="false" />
+        <field id="visible" type="boolean" value="false" />
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/components/ErrorDialog.brs" />
+
+    <children>
+        <!-- Semi-transparent overlay -->
+        <Rectangle
+            id="overlay"
+            width="1920"
+            height="1080"
+            color="#88000000" />
+
+        <!-- Dialog box -->
+        <Rectangle
+            id="dialogBg"
+            translation="[560, 340]"
+            width="800"
+            height="300"
+            color="#1A1A1AFF" />
+
+        <!-- Error icon + title -->
+        <Label
+            translation="[660, 380]"
+            width="600"
+            horizAlign="center"
+            font="font:LargeBoldSystemFont"
+            color="#E50914FF"
+            text="Error de Conexión" />
+
+        <!-- Message -->
+        <Label
+            id="messageLabel"
+            translation="[620, 460]"
+            width="680"
+            horizAlign="center"
+            font="font:MediumSystemFont"
+            color="#DDDDDDFF"
+            wrap="true"
+            maxLines="3"
+            text="" />
+
+        <!-- Buttons -->
+        <Rectangle
+            id="retryBtnBg"
+            translation="[660, 560]"
+            width="200"
+            height="50"
+            color="#E50914FF" />
+        <Label
+            id="retryBtn"
+            translation="[670, 567]"
+            width="180"
+            horizAlign="center"
+            font="font:MediumBoldSystemFont"
+            color="#FFFFFFFF"
+            text="Reintentar" />
+
+        <Rectangle
+            id="cancelBtnBg"
+            translation="[900, 560]"
+            width="200"
+            height="50"
+            color="#333333FF" />
+        <Label
+            id="cancelBtn"
+            translation="[910, 567]"
+            width="180"
+            horizAlign="center"
+            font="font:MediumBoldSystemFont"
+            color="#FFFFFFFF"
+            text="Cancelar" />
+    </children>
+</component>

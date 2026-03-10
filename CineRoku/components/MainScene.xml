@@ -40,5 +40,8 @@
 
         <!-- Pantalla de búsqueda (oculta inicialmente) -->
         <SearchScreen id="searchScreen" visible="false" />
+
+        <!-- Diálogo de error -->
+        <ErrorDialog id="errorDialog" visible="false" />
     </children>
 </component>

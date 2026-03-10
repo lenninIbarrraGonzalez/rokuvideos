@@ -20,6 +20,9 @@ sub init()
     m.searchScreen.ObserveField("movieSelected", "onSearchMovieSelected")
     m.searchScreen.ObserveField("closeSearch", "onCloseSearch")
 
+    m.errorDialog = m.top.FindNode("errorDialog")
+    m.errorDialog.ObserveField("retryRequested", "onRetryRequested")
+
     m.currentPage = 1
     m.currentCategory = "popular"
 
@@ -57,6 +60,9 @@ sub onStatusChange()
     else if status = "error" then
         m.statusLabel.text = "Error al cargar. Verifica tu conexión y API Key."
         m.statusLabel.visible = true
+        m.errorDialog.errorMessage = "No se pudieron cargar las películas. Verifica tu conexión a Internet y la API Key de TMDB."
+        m.errorDialog.visible = true
+        m.errorDialog.SetFocus(true)
     end if
 end sub
 
@@ -117,6 +123,10 @@ sub onLoadMore()
     m.statusLabel.text = "Cargando más..."
     m.statusLabel.visible = true
     loadCategory(m.currentCategory, m.currentPage, true)
+end sub
+
+sub onRetryRequested()
+    loadCategory(m.currentCategory, m.currentPage, false)
 end sub
 
 sub onDeepLink()
