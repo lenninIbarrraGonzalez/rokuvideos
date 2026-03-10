@@ -16,7 +16,7 @@
             itemSpacing="[15, 20]"
             posterDisplayMode="scaleToFill"
             drawFocusFeedback="true"
-            focusBitmapUri=""
-            focusFootprintBitmapUri="" />
+            focusBitmapUri="pkg:/images/focus_hd.png"
+            focusFootprintBitmapUri="pkg:/images/focus_hd.png" />
     </children>
 </component>

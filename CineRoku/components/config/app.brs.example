@@ -1,0 +1,6 @@
+' CineRoku — App Configuration Example
+' Copy this file to app.brs and set your TMDB API key.
+
+function GetApiKey() as string
+    return "YOUR_TMDB_API_KEY_HERE"
+end function

@@ -9,7 +9,7 @@ sub init()
     ' Crear y ejecutar tarea de fetch
     m.fetchTask = CreateObject("roSGNode", "FetchMoviesTask")
     ' IMPORTANTE: reemplaza con tu API Key de TMDb
-    m.fetchTask.apiKey = "TU_API_KEY_AQUI"
+    m.fetchTask.apiKey = GetApiKey()
     m.fetchTask.ObserveField("movieData", "onMoviesReady")
     m.fetchTask.ObserveField("status", "onStatusChange")
     m.fetchTask.control = "RUN"
