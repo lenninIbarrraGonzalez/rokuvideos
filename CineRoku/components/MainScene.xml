@@ -26,5 +26,8 @@
 
         <!-- Panel de detalle (oculto inicialmente) -->
         <MovieDetailPanel id="detailPanel" visible="false" />
+
+        <!-- Reproductor de video (oculto inicialmente) -->
+        <VideoPlayerScreen id="videoPlayer" visible="false" />
     </children>
 </component>

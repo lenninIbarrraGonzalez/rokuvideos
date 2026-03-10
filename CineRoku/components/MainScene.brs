@@ -6,6 +6,10 @@ sub init()
     ' Observar selección del grid
     m.movieGrid.ObserveField("selectedMovie", "onMovieSelected")
 
+    m.videoPlayer = m.top.FindNode("videoPlayer")
+    m.detailPanel.ObserveField("playRequested", "onPlayRequested")
+    m.videoPlayer.ObserveField("closePlayer", "onClosePlayer")
+
     ' Crear y ejecutar tarea de fetch
     m.fetchTask = CreateObject("roSGNode", "FetchMoviesTask")
     ' IMPORTANTE: reemplaza con tu API Key de TMDb
@@ -42,6 +46,24 @@ sub onMovieSelected()
     movie = m.movieGrid.selectedMovie
     if movie <> invalid then
         m.detailPanel.movieData = movie
+        m.detailPanel.visible = true
+        m.detailPanel.SetFocus(true)
+    end if
+end sub
+
+sub onPlayRequested()
+    movie = m.movieGrid.selectedMovie
+    if movie = invalid then return
+    m.videoPlayer.movieData = movie
+    m.videoPlayer.visible = true
+    m.videoPlayer.SetFocus(true)
+    m.detailPanel.visible = false
+end sub
+
+sub onClosePlayer()
+    if m.videoPlayer.closePlayer then
+        m.videoPlayer.visible = false
+        m.videoPlayer.closePlayer = false
         m.detailPanel.visible = true
         m.detailPanel.SetFocus(true)
     end if

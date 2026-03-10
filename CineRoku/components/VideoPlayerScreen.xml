@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="VideoPlayerScreen" extends="Group">
+    <interface>
+        <field id="movieData" type="assocarray" onChange="onMovieDataChange" />
+        <field id="closePlayer" type="boolean" value="false" />
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/components/VideoPlayerScreen.brs" />
+
+    <children>
+        <!-- Background -->
+        <Rectangle
+            id="playerBg"
+            width="1920"
+            height="1080"
+            color="#000000FF" />
+
+        <!-- Video node -->
+        <Video
+            id="videoNode"
+            translation="[0, 0]"
+            width="1920"
+            height="1080" />
+
+        <!-- Overlay HUD (shown on pause) -->
+        <Group id="hudOverlay" visible="false">
+            <Rectangle
+                translation="[0, 900]"
+                width="1920"
+                height="180"
+                color="#AA000000" />
+            <Label
+                id="movieTitleLabel"
+                translation="[60, 920]"
+                width="1400"
+                font="font:MediumBoldSystemFont"
+                color="#FFFFFFFF" />
+            <Label
+                id="statusLabel"
+                translation="[60, 960]"
+                width="800"
+                font="font:SmallSystemFont"
+                color="#AAAAAAFF" />
+            <Label
+                translation="[60, 1020]"
+                width="1800"
+                font="font:SmallSystemFont"
+                color="#888888FF"
+                text="OK: Play/Pausa  |  FF/RW: ±30s  |  BACK: Volver" />
+        </Group>
+
+        <!-- Buffering indicator -->
+        <Label
+            id="bufferingLabel"
+            translation="[760, 500]"
+            width="400"
+            horizAlign="center"
+            font="font:MediumBoldSystemFont"
+            color="#FFFFFFFF"
+            text="Cargando..."
+            visible="false" />
+    </children>
+</component>

@@ -47,6 +47,12 @@ sub onMovieDataChange()
 end sub
 
 function onKeyEvent(key as string, press as boolean) as boolean
+    if press then
+        if key = "OK" or key = "play" then
+            m.top.playRequested = not m.top.playRequested
+            return true
+        end if
+    end if
     return false
 end function
 

@@ -2,6 +2,7 @@
 <component name="MovieDetailPanel" extends="Group">
     <interface>
         <field id="movieData" type="assocarray" onChange="onMovieDataChange" />
+        <field id="playRequested" type="boolean" value="false" />
     </interface>
 
     <script type="text/brightscript" uri="pkg:/components/MovieDetailPanel.brs" />
@@ -70,15 +71,31 @@
             wrap="true"
             maxLines="9" />
 
+        <!-- Botón Ver Película -->
+        <Rectangle
+            id="playBtnBg"
+            translation="[1060, 950]"
+            width="280"
+            height="50"
+            color="#E50914FF" />
+        <Label
+            id="playBtn"
+            translation="[1070, 957]"
+            width="260"
+            horizAlign="center"
+            font="font:MediumBoldSystemFont"
+            color="#FFFFFFFF"
+            text="▶  Ver Película" />
+
         <!-- Instrucción -->
         <Label
             id="backHint"
-            translation="[1060, 1010]"
+            translation="[1060, 1020]"
             width="830"
             horizAlign="center"
             font="font:SmallSystemFont"
             color="#888888FF"
-            text="Presiona BACK para regresar" />
+            text="OK: Ver  |  BACK: Regresar" />
 
         <!-- Animación slide-in -->
         <Animation id="slideIn" duration="0.25" easeFunction="outQuad" repeat="false">
