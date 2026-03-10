@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="SearchScreen" extends="Group">
+    <interface>
+        <field id="movieSelected" type="assocarray" />
+        <field id="closeSearch" type="boolean" value="false" />
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/components/config/app.brs" />
+    <script type="text/brightscript" uri="pkg:/components/SearchScreen.brs" />
+
+    <children>
+        <!-- Fondo -->
+        <Rectangle
+            id="searchBg"
+            width="1920"
+            height="1080"
+            color="#0D0D0DFF" />
+
+        <!-- Título -->
+        <Label
+            translation="[60, 40]"
+            width="600"
+            font="font:LargeBoldSystemFont"
+            color="#FFFFFFFF"
+            text="Buscar Películas" />
+
+        <!-- Teclado de búsqueda -->
+        <Keyboard
+            id="searchKeyboard"
+            translation="[60, 120]" />
+
+        <!-- Resultados del grid -->
+        <Label
+            id="resultsLabel"
+            translation="[700, 120]"
+            width="600"
+            font="font:MediumBoldSystemFont"
+            color="#888888FF"
+            text="Escribe para buscar..." />
+
+        <PosterGrid
+            id="resultGrid"
+            translation="[700, 170]"
+            basePosterSize="[150, 225]"
+            numColumns="6"
+            itemSpacing="[15, 20]"
+            posterDisplayMode="scaleToFill"
+            visible="false" />
+
+        <!-- Hint -->
+        <Label
+            translation="[60, 1020]"
+            width="1800"
+            horizAlign="center"
+            font="font:SmallSystemFont"
+            color="#888888FF"
+            text="BACK: Cerrar búsqueda" />
+    </children>
+</component>

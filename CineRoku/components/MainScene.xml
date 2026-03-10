@@ -32,5 +32,8 @@
 
         <!-- Reproductor de video (oculto inicialmente) -->
         <VideoPlayerScreen id="videoPlayer" visible="false" />
+
+        <!-- Pantalla de búsqueda (oculta inicialmente) -->
+        <SearchScreen id="searchScreen" visible="false" />
     </children>
 </component>

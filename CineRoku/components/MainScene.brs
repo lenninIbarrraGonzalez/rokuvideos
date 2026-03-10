@@ -16,6 +16,10 @@ sub init()
     m.detailPanel.ObserveField("playRequested", "onPlayRequested")
     m.videoPlayer.ObserveField("closePlayer", "onClosePlayer")
 
+    m.searchScreen = m.top.FindNode("searchScreen")
+    m.searchScreen.ObserveField("movieSelected", "onSearchMovieSelected")
+    m.searchScreen.ObserveField("closeSearch", "onCloseSearch")
+
     m.currentPage = 1
     m.currentCategory = "popular"
 
@@ -115,6 +119,29 @@ sub onLoadMore()
     loadCategory(m.currentCategory, m.currentPage, true)
 end sub
 
+sub showSearchScreen()
+    m.searchScreen.visible = true
+    m.searchScreen.SetFocus(true)
+end sub
+
+sub onSearchMovieSelected()
+    movie = m.searchScreen.movieSelected
+    if movie <> invalid then
+        m.detailPanel.movieData = movie
+        m.detailPanel.visible = true
+        m.searchScreen.visible = false
+        m.detailPanel.SetFocus(true)
+    end if
+end sub
+
+sub onCloseSearch()
+    if m.searchScreen.closeSearch then
+        m.searchScreen.visible = false
+        m.searchScreen.closeSearch = false
+        m.movieGrid.SetFocus(true)
+    end if
+end sub
+
 function onKeyEvent(key as string, press as boolean) as boolean
     if press then
         if key = "back" then
@@ -124,7 +151,7 @@ function onKeyEvent(key as string, press as boolean) as boolean
                 return true
             end if
         else if key = "search" then
-            ' Búsqueda (Etapa 4)
+            showSearchScreen()
             return true
         else if key = "up" then
             if m.movieGrid.hasFocus() then
