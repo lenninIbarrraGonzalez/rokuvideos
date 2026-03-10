@@ -3,6 +3,7 @@
     <interface>
         <field id="content" type="node" onChange="onContentChange" />
         <field id="selectedMovie" type="assocarray" />
+        <field id="loadMore" type="boolean" value="false" />
     </interface>
 
     <script type="text/brightscript" uri="pkg:/components/MovieGrid.brs" />

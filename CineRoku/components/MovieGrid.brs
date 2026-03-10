@@ -24,6 +24,12 @@ sub onItemSelected()
         rating: child.rating
     }
     m.top.selectedMovie = movie
+
+    ' Paginación: si estamos en los últimos 4 items, emitir loadMore
+    totalItems = contentNode.GetChildCount()
+    if index >= totalItems - 4 then
+        m.top.loadMore = not m.top.loadMore
+    end if
 end sub
 
 function onKeyEvent(key as string, press as boolean) as boolean
