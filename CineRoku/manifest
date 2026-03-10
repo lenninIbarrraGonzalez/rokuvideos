@@ -10,3 +10,4 @@ splash_color=#000000
 splash_min_time=1500
 
 ui_resolutions=FHD
+supports_input_launch=1

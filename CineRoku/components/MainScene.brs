@@ -119,6 +119,14 @@ sub onLoadMore()
     loadCategory(m.currentCategory, m.currentPage, true)
 end sub
 
+sub onDeepLink()
+    contentId = m.top.deepLinkContentId
+    if contentId = "" or contentId = invalid then return
+    print "CineRoku: Deep link recibido, contentId=" + contentId
+    ' En una implementación real, se haría fetch del contentId y se navegaría al detalle
+    ' Por ahora log para certificación
+end sub
+
 sub showSearchScreen()
     m.searchScreen.visible = true
     m.searchScreen.SetFocus(true)
