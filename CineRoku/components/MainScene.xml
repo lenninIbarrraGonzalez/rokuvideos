@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="MainScene" extends="Scene">
+    <script type="text/brightscript" uri="pkg:/components/MainScene.brs" />
+
+    <children>
+        <!-- Fondo negro -->
+        <Rectangle
+            id="background"
+            width="1920"
+            height="1080"
+            color="#000000FF" />
+
+        <!-- Status label (loading / error) -->
+        <Label
+            id="statusLabel"
+            text="Cargando películas..."
+            translation="[760, 500]"
+            width="400"
+            horizAlign="center"
+            color="#FFFFFFFF"
+            font="font:MediumBoldSystemFont" />
+
+        <!-- Grid de películas -->
+        <MovieGrid id="movieGrid" />
+
+        <!-- Panel de detalle (oculto inicialmente) -->
+        <MovieDetailPanel id="detailPanel" visible="false" />
+    </children>
+</component>

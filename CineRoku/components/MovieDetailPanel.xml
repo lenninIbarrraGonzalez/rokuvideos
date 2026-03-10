@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="MovieDetailPanel" extends="Group">
+    <interface>
+        <field id="movieData" type="assocarray" onChange="onMovieDataChange" />
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/components/MovieDetailPanel.brs" />
+
+    <children>
+        <!-- Fondo semitransparente -->
+        <Rectangle
+            id="panelBg"
+            translation="[1000, 0]"
+            width="920"
+            height="1080"
+            color="#CC000000" />
+
+        <!-- Poster grande -->
+        <Poster
+            id="moviePoster"
+            translation="[1060, 60]"
+            width="300"
+            height="450"
+            posterDisplayMode="scaleToFill"
+            loadingBitmapUri="pkg:/images/loading_poster.png"
+            failedBitmapUri="pkg:/images/loading_poster.png" />
+
+        <!-- Título -->
+        <Label
+            id="titleLabel"
+            translation="[1380, 60]"
+            width="510"
+            height="120"
+            font="font:LargeBoldSystemFont"
+            color="#FFFFFFFF"
+            wrap="true"
+            maxLines="3" />
+
+        <!-- Rating -->
+        <Label
+            id="ratingLabel"
+            translation="[1380, 210]"
+            width="510"
+            font="font:MediumSystemFont"
+            color="#FFD700FF" />
+
+        <!-- Fecha de estreno -->
+        <Label
+            id="dateLabel"
+            translation="[1380, 260]"
+            width="510"
+            font="font:SmallSystemFont"
+            color="#AAAAААFF" />
+
+        <!-- Separador -->
+        <Rectangle
+            id="separator"
+            translation="[1060, 530]"
+            width="830"
+            height="2"
+            color="#555555FF" />
+
+        <!-- Overview -->
+        <Label
+            id="overviewLabel"
+            translation="[1060, 550]"
+            width="830"
+            font="font:SmallSystemFont"
+            color="#DDDDDDFF"
+            wrap="true"
+            maxLines="9" />
+
+        <!-- Instrucción -->
+        <Label
+            id="backHint"
+            translation="[1060, 1010]"
+            width="830"
+            horizAlign="center"
+            font="font:SmallSystemFont"
+            color="#888888FF"
+            text="Presiona BACK para regresar" />
+
+        <!-- Animación slide-in -->
+        <Animation id="slideIn" duration="0.25" easeFunction="outQuad" repeat="false">
+            <FloatFieldInterpolator
+                id="slideInterp"
+                key="[0.0, 1.0]"
+                keyValue="[1920.0, 1000.0]"
+                fieldToInterp="panelBg.translation.[0]" />
+        </Animation>
+    </children>
+</component>

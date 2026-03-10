@@ -1,0 +1,5 @@
+*.zip
+out/
+.env
+*.log
+CineRoku/components/config/app.brs

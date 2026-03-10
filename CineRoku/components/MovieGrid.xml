@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="MovieGrid" extends="Group">
+    <interface>
+        <field id="content" type="node" onChange="onContentChange" />
+        <field id="selectedMovie" type="assocarray" />
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/components/MovieGrid.brs" />
+
+    <children>
+        <PosterGrid
+            id="posterGrid"
+            translation="[30, 40]"
+            basePosterSize="[170, 255]"
+            numColumns="8"
+            itemSpacing="[15, 20]"
+            posterDisplayMode="scaleToFill"
+            drawFocusFeedback="true"
+            focusBitmapUri=""
+            focusFootprintBitmapUri="" />
+    </children>
+</component>
