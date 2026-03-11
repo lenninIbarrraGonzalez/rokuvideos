@@ -22,7 +22,8 @@
             translation="[1060, 60]"
             width="300"
             height="450"
-            posterDisplayMode="scaleToFill"
+            loadWidth="300"
+            loadHeight="450"
             loadingBitmapUri="pkg:/images/loading_poster.png"
             failedBitmapUri="pkg:/images/loading_poster.png" />
 
@@ -99,11 +100,11 @@
 
         <!-- Animación slide-in -->
         <Animation id="slideIn" duration="0.25" easeFunction="outQuad" repeat="false">
-            <FloatFieldInterpolator
+            <Vector2DFieldInterpolator
                 id="slideInterp"
                 key="[0.0, 1.0]"
-                keyValue="[1920.0, 1000.0]"
-                fieldToInterp="panelBg.translation.[0]" />
+                keyValue="[[1920, 0], [1000, 0]]"
+                fieldToInterp="panelBg.translation" />
         </Animation>
     </children>
 </component>

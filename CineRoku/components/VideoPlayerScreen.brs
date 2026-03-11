@@ -74,8 +74,7 @@ sub onVideoStateChange()
 end sub
 
 sub onLogTimer()
-    pos = m.videoNode.position
-    print "CineRoku VideoPlayer: posición=" + pos.ToStr() + "s título=" + m.movieTitle
+    print "CineRoku VideoPlayer: reproduciendo - " + m.movieTitle
 end sub
 
 function onKeyEvent(key as string, press as boolean) as boolean
