@@ -29,7 +29,8 @@ sub init()
     ' Cargar categoría inicial
     loadCategory("popular", 1, false)
 
-    m.movieGrid.SetFocus(true)
+    ' Dar foco directamente al PosterGrid interno
+    m.movieGrid.FindNode("posterGrid").SetFocus(true)
 end sub
 
 sub loadCategory(category as string, page as integer, append as boolean)
@@ -87,7 +88,7 @@ sub onMoviesReady()
         end if
     else
         m.movieGrid.content = movieData
-        m.movieGrid.SetFocus(true)
+        m.movieGrid.FindNode("posterGrid").SetFocus(true)
     end if
 end sub
 
@@ -156,7 +157,7 @@ sub onCloseSearch()
     if m.searchScreen.closeSearch then
         m.searchScreen.visible = false
         m.searchScreen.closeSearch = false
-        m.movieGrid.SetFocus(true)
+        m.movieGrid.FindNode("posterGrid").SetFocus(true)
     end if
 end sub
 
@@ -165,15 +166,20 @@ function onKeyEvent(key as string, press as boolean) as boolean
         if key = "back" then
             if m.detailPanel.visible then
                 m.detailPanel.visible = false
-                m.movieGrid.SetFocus(true)
+                m.movieGrid.FindNode("posterGrid").SetFocus(true)
                 return true
             end if
         else if key = "search" then
             showSearchScreen()
             return true
         else if key = "up" then
-            if m.movieGrid.hasFocus() then
+            if m.movieGrid.FindNode("posterGrid").hasFocus() then
                 m.categoryBar.SetFocus(true)
+                return true
+            end if
+        else if key = "down" then
+            if m.categoryBar.hasFocus() then
+                m.movieGrid.FindNode("posterGrid").SetFocus(true)
                 return true
             end if
         end if
