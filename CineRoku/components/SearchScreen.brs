@@ -74,7 +74,7 @@ sub onResultSelected()
         starRating: child.starRating,
         rating: child.rating
     }
-    m.top.movieSelected = movie
+    m.top.selectedMovie = movie
 end sub
 
 function onKeyEvent(key as string, press as boolean) as boolean

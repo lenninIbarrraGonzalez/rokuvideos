@@ -17,7 +17,7 @@ sub init()
     m.videoPlayer.ObserveField("closePlayer", "onClosePlayer")
 
     m.searchScreen = m.top.FindNode("searchScreen")
-    m.searchScreen.ObserveField("movieSelected", "onSearchMovieSelected")
+    m.searchScreen.ObserveField("selectedMovie", "onSearchMovieSelected")  ' L-17: selectedMovie
     m.searchScreen.ObserveField("closeSearch", "onCloseSearch")
 
     m.errorDialog = m.top.FindNode("errorDialog")
@@ -25,6 +25,7 @@ sub init()
 
     m.currentPage = 1
     m.currentCategory = "popular"
+    m.fetchTask = invalid
 
     ' Cargar categoría inicial
     loadCategory("popular", 1, false)
@@ -34,6 +35,12 @@ sub init()
 end sub
 
 sub loadCategory(category as string, page as integer, append as boolean)
+    ' H-7: cancelar tarea en vuelo antes de crear nueva (evita race condition)
+    if m.fetchTask <> invalid then
+        m.fetchTask.control = "STOP"
+        m.fetchTask = invalid
+    end if
+
     m.fetchTask = CreateObject("roSGNode", "FetchCategoryTask")
     m.fetchTask.apiKey = GetApiKey()
     m.fetchTask.category = category
@@ -59,12 +66,17 @@ sub onStatusChange()
     else if status = "done" then
         m.statusLabel.visible = false
     else if status = "error" then
-        m.statusLabel.text = "Error al cargar. Verifica tu conexión y API Key."
-        m.statusLabel.visible = true
-        m.errorDialog.errorMessage = "No se pudieron cargar las películas. Verifica tu conexión a Internet y la API Key de TMDB."
-        m.errorDialog.visible = true
-        m.errorDialog.SetFocus(true)
+        m.statusLabel.visible = false
+        showError("No se pudieron cargar las películas. Verifica tu conexión a Internet y la API Key de TMDB.")
     end if
+end sub
+
+' H-8: helper que fuerza ciclo de visibilidad para re-mostrar el dialog correctamente
+sub showError(message as string)
+    m.errorDialog.visible = false
+    m.errorDialog.errorMessage = message
+    m.errorDialog.visible = true
+    m.errorDialog.SetFocus(true)
 end sub
 
 sub onMoviesReady()
@@ -96,7 +108,7 @@ sub onMovieSelected()
     movie = m.movieGrid.selectedMovie
     if movie <> invalid then
         m.detailPanel.movieData = movie
-        m.detailPanel.visible = true
+        m.detailPanel.visible = true   ' M-9: visible antes de SetFocus
         m.detailPanel.SetFocus(true)
     end if
 end sub
@@ -127,15 +139,35 @@ sub onLoadMore()
 end sub
 
 sub onRetryRequested()
-    loadCategory(m.currentCategory, m.currentPage, false)
+    ' H-7: preservar modo append al reintentar (si falló en página >1, no perder página 1)
+    loadCategory(m.currentCategory, m.currentPage, m.currentPage > 1)
 end sub
 
+' H-4: deep link handler funcional con FetchMovieDetailTask
 sub onDeepLink()
     contentId = m.top.deepLinkContentId
     if contentId = "" or contentId = invalid then return
+
     print "CineRoku: Deep link recibido, contentId=" + contentId
-    ' En una implementación real, se haría fetch del contentId y se navegaría al detalle
-    ' Por ahora log para certificación
+
+    m.deepLinkTask = CreateObject("roSGNode", "FetchMovieDetailTask")
+    m.deepLinkTask.apiKey = GetApiKey()
+    m.deepLinkTask.movieId = contentId
+    m.deepLinkTask.ObserveField("status", "onDeepLinkStatus")
+    m.deepLinkTask.control = "RUN"
+end sub
+
+sub onDeepLinkStatus()
+    if m.deepLinkTask.status = "done" then
+        movie = m.deepLinkTask.movieData
+        if movie <> invalid then
+            m.detailPanel.movieData = movie
+            m.detailPanel.visible = true
+            m.detailPanel.SetFocus(true)
+        end if
+    else if m.deepLinkTask.status = "error" then
+        showError("No se pudo cargar la película solicitada.")
+    end if
 end sub
 
 sub showSearchScreen()
@@ -143,8 +175,9 @@ sub showSearchScreen()
     m.searchScreen.SetFocus(true)
 end sub
 
+' L-17: usa selectedMovie (era movieSelected)
 sub onSearchMovieSelected()
-    movie = m.searchScreen.movieSelected
+    movie = m.searchScreen.selectedMovie
     if movie <> invalid then
         m.detailPanel.movieData = movie
         m.detailPanel.visible = true

@@ -1,24 +1,11 @@
 sub init()
     m.tabs = ["tab0", "tab1", "tab2", "tab3"]
     m.categories = ["popular", "top_rated", "now_playing", "upcoming"]
+    ' M-10: posiciones y anchos como arrays — agregar nueva categoría es un cambio de una línea
+    m.tabPositions = [60, 280, 530, 740]
+    m.tabWidths = [200, 230, 190, 170]
     m.currentIndex = 0
 end sub
-
-' Retorna la posición X de cada tab
-function getTabX(idx as integer) as integer
-    if idx = 0 then return 60
-    if idx = 1 then return 280
-    if idx = 2 then return 530
-    return 740
-end function
-
-' Retorna el ancho del indicador de foco para cada tab
-function getTabWidth(idx as integer) as integer
-    if idx = 0 then return 200
-    if idx = 1 then return 230
-    if idx = 2 then return 190
-    return 170
-end function
 
 function onKeyEvent(key as string, press as boolean) as boolean
     if not press then return false
@@ -53,10 +40,8 @@ sub setTabActive(idx as integer, active as boolean)
     focusBar = m.top.FindNode("focusBar")
     if active then
         tabNode.color = &hFFFFFFFF
-        tabX = getTabX(idx)
-        tabW = getTabWidth(idx)
-        focusBar.translation = [tabX, 81]
-        focusBar.width = tabW
+        focusBar.translation = [m.tabPositions[idx], 81]
+        focusBar.width = m.tabWidths[idx]
     else
         tabNode.color = &h8A95A3FF
     end if

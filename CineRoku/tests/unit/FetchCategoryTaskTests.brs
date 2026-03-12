@@ -16,25 +16,35 @@ function RunFetchCategoryTaskTests() as object
     TR_True(s, "URL contains api_key",  url.InStr(0, "api_key=TESTKEY") >= 0)
     TR_True(s, "URL contains page=1",   url.InStr(0, "page=1") >= 0)
 
+    ' Paginación: página 2
+    url2 = FCT_BuildUrl("top_rated", "TESTKEY", 2)
+    TR_True(s, "URL page=2 correct", url2.InStr(0, "page=2") >= 0)
+
     ' starRating calculation: vote_average * 10, clamped to int
     TR_Equal(s, "starRating 7.5 → 75", Int(7.5 * 10), 75)
     TR_Equal(s, "starRating 8.0 → 80", Int(8.0 * 10), 80)
     TR_Equal(s, "starRating 0.0 → 0",  Int(0.0 * 10), 0)
+    TR_Equal(s, "starRating 10.0 → 100", Int(10.0 * 10), 100)
 
     ' Poster URL construction
-    url = "https://image.tmdb.org/t/p/w342" + "/abc.jpg"
-    TR_Equal(s, "poster URL correct", url, "https://image.tmdb.org/t/p/w342/abc.jpg")
+    posterUrl = "https://image.tmdb.org/t/p/w342" + "/abc.jpg"
+    TR_Equal(s, "poster URL correct", posterUrl, "https://image.tmdb.org/t/p/w342/abc.jpg")
 
-    ' API key guard: empty key should be rejected
-    TR_True(s, "empty key is invalid", FCT_IsApiKeyInvalid(""))
-    TR_True(s, "placeholder ES is invalid", FCT_IsApiKeyInvalid("TU_API_KEY_AQUI"))
-    TR_True(s, "placeholder EN is invalid", FCT_IsApiKeyInvalid("YOUR_TMDB_API_KEY_HERE"))
-    TR_False(s, "real key is valid", FCT_IsApiKeyInvalid("d16ad9d10861e0347fd8b79744edb323"))
+    ' API key guard: empty/placeholder keys deben rechazarse (L-14)
+    TR_True(s, "empty key is invalid",       FCT_IsApiKeyInvalid(""))
+    TR_True(s, "placeholder ES is invalid",  FCT_IsApiKeyInvalid("TU_API_KEY_AQUI"))
+    TR_True(s, "placeholder EN is invalid",  FCT_IsApiKeyInvalid("YOUR_TMDB_API_KEY_HERE"))
+    TR_False(s, "non-placeholder key valid", FCT_IsApiKeyInvalid("someValidKey123"))
+
+    ' JSON inválido debe retornar error (L-14)
+    TR_True(s, "null JSON is invalid",        FCT_IsJsonInvalid(invalid))
+    TR_True(s, "JSON without results invalid", FCT_IsJsonInvalid({total: 10}))
+    TR_False(s, "valid JSON passes",           FCT_IsJsonInvalid({results: []}))
 
     return s
 end function
 
-' Exact logic from FetchCategoryTask.brs
+' Lógica exacta de FetchCategoryTask.brs
 function FCT_GetEndpoint(category as string) as string
     endpoint = "popular"
     if category = "top_rated" then
@@ -54,4 +64,8 @@ end function
 
 function FCT_IsApiKeyInvalid(apiKey as string) as boolean
     return apiKey = "" or apiKey = "TU_API_KEY_AQUI" or apiKey = "YOUR_TMDB_API_KEY_HERE"
+end function
+
+function FCT_IsJsonInvalid(json) as boolean
+    return json = invalid or json.results = invalid
 end function

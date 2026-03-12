@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <component name="SearchScreen" extends="Group">
     <interface>
-        <field id="movieSelected" type="assocarray" />
+        <field id="selectedMovie" type="assocarray" />
         <field id="closeSearch" type="boolean" value="false" />
     </interface>
 

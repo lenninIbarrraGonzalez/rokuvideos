@@ -5,6 +5,7 @@
         <field id="playRequested" type="boolean" value="false" />
     </interface>
 
+    <script type="text/brightscript" uri="pkg:/components/utils/StringUtils.brs" />
     <script type="text/brightscript" uri="pkg:/components/MovieDetailPanel.brs" />
 
     <children>

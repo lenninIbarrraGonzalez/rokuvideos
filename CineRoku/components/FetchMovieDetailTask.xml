@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="FetchMovieDetailTask" extends="Task">
+    <interface>
+        <field id="apiKey" type="string" />
+        <field id="movieId" type="string" />
+        <field id="movieData" type="assocarray" />
+        <field id="status" type="string" value="none" />
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/components/FetchMovieDetailTask.brs" />
+</component>

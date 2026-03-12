@@ -28,33 +28,49 @@ sub FetchCategory()
 
     url = "https://api.themoviedb.org/3/movie/" + endpoint + "?api_key=" + apiKey + "&language=es-MX&page=" + page.ToStr()
 
-    http = CreateObject("roUrlTransfer")
-    http.SetUrl(url)
-    http.SetCertificatesFile("common:/certs/ca-bundle.crt")
-    http.AddHeader("Accept", "application/json")
-    http.EnableHostVerification(true)
-    http.EnablePeerVerification(true)
-
-    ' Retry hasta 3 veces ante fallo de red
+    ' Retry hasta 3 veces con backoff exponencial (M-11)
     maxRetries = 3
+    retryDelays = [0, 1000, 3000]
     response = ""
     attempt = 0
-    while attempt < maxRetries and (response = "" or response = invalid)
+
+    while attempt < maxRetries
         if attempt > 0 then
-            print "CineRoku FetchCategoryTask: Reintento " + attempt.ToStr() + " de " + (maxRetries - 1).ToStr()
+            print "CineRoku FetchCategoryTask: Reintento " + attempt.ToStr() + " (delay " + retryDelays[attempt].ToStr() + "ms)"
+            Sleep(retryDelays[attempt])
         end if
-        response = http.GetToString()
+
+        ' HTTP con timeout de 10 segundos (C-2)
+        http = CreateObject("roUrlTransfer")
+        http.SetUrl(url)
+        http.SetCertificatesFile("common:/certs/ca-bundle.crt")
+        http.AddHeader("Accept", "application/json")
+        http.EnableHostVerification(true)
+        http.EnablePeerVerification(true)
+
+        port = CreateObject("roMessagePort")
+        http.SetMessagePort(port)
+        http.AsyncGetToString()
+
+        msg = wait(10000, port)
+        if msg = invalid then
+            print "CineRoku FetchCategoryTask: TIMEOUT en intento " + attempt.ToStr()
+            http.AsyncCancel()
+        else if type(msg) = "roUrlEvent" then
+            response = msg.GetString()
+        end if
+
         attempt = attempt + 1
+        if response <> "" and response <> invalid then exit while
     end while
 
     if response = "" or response = invalid then
-        print "CineRoku FetchCategoryTask: ERROR - Respuesta vacía"
+        print "CineRoku FetchCategoryTask: ERROR - Sin respuesta tras " + maxRetries.ToStr() + " intentos"
         m.top.status = "error"
         return
     end if
 
     json = ParseJson(response)
-
     if json = invalid or json.results = invalid then
         print "CineRoku FetchCategoryTask: ERROR - JSON inválido"
         m.top.status = "error"
@@ -106,6 +122,5 @@ sub FetchCategory()
 
     m.top.movieData = rootContent
     m.top.status = "done"
-
     print "CineRoku FetchCategoryTask: " + rootContent.GetChildCount().ToStr() + " películas cargadas (categoría=" + category + " página=" + page.ToStr() + ")"
 end sub

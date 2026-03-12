@@ -1,7 +1,17 @@
 sub init()
     m.messageLabel = m.top.FindNode("messageLabel")
     m.selectedButton = 0  ' 0=retry, 1=cancel
+    ' H-8: observar visibilidad para resetear estado al re-mostrarse
+    m.top.ObserveField("visible", "onVisibleChange")
     updateButtonFocus()
+end sub
+
+' H-8: resetear botón seleccionado a Retry cada vez que el dialog se muestra
+sub onVisibleChange()
+    if m.top.visible then
+        m.selectedButton = 0
+        updateButtonFocus()
+    end if
 end sub
 
 sub onErrorMessageChange()

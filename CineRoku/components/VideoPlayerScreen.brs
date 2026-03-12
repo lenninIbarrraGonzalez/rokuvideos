@@ -24,10 +24,12 @@ sub onMovieDataChange()
     m.movieTitle = movie.title
     m.movieTitleLabel.text = m.movieTitle
 
-    ' Usar stream de demo (Big Buck Bunny) ya que TMDB no provee streams directos
+    ' Usar stream de demo (Big Buck Bunny) ya que TMDB no provee streams directos (H-5)
     streamUrl = movie.streamUrl
     if streamUrl = invalid or streamUrl = "" then
         streamUrl = "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
+        m.statusLabel.text = "Demo: reproducción de muestra"
+        m.statusLabel.visible = true
     end if
 
     content = CreateObject("roSGNode", "ContentNode")
