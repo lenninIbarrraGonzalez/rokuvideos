@@ -3,6 +3,10 @@ sub Main(args as object)
     port = CreateObject("roMessagePort")
     screen.SetMessagePort(port)
 
+#if IS_TEST_MODE
+    scene = screen.CreateScene("TestScene")
+    screen.Show()
+#else
     scene = screen.CreateScene("MainScene")
     screen.Show()
 
@@ -18,6 +22,7 @@ sub Main(args as object)
             end if
         end if
     end if
+#end if
 
     while true
         msg = Wait(0, port)

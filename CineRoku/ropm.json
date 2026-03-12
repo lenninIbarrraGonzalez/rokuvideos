@@ -1,0 +1,7 @@
+{
+  "name": "cineroku",
+  "version": "1.0.0",
+  "keywords": ["roku"],
+  "ropm": { "packageRootDir": ".", "rootDir": "." },
+  "dependencies": { "rooibos": "^5.0.0" }
+}

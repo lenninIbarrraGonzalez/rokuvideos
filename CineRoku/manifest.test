@@ -1,0 +1,17 @@
+title=CineRoku-Tests
+subtitle=Unit Test Build
+major_version=1
+minor_version=0
+build_version=00007
+
+mm_icon_focus_hd=pkg:/images/focus-icon-hd-336x210.png
+mm_icon_focus_sd=pkg:/images/focus-icon-sd-248x140.png
+mm_icon_side_hd=pkg:/images/menu-icon-216x216.png
+mm_icon_side_sd=pkg:/images/menu-icon-108x108.png
+splash_screen_hd=pkg:/images/splash-screen-1920x1080.png
+splash_color=#000000
+splash_min_time=0
+
+ui_resolutions=FHD
+supports_input_launch=1
+bs_const=IS_TEST_MODE=true

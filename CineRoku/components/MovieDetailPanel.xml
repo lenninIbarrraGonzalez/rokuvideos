@@ -8,13 +8,13 @@
     <script type="text/brightscript" uri="pkg:/components/MovieDetailPanel.brs" />
 
     <children>
-        <!-- Fondo semitransparente -->
+        <!-- Fondo sólido opaco -->
         <Rectangle
             id="panelBg"
-            translation="[1000, 0]"
-            width="920"
+            translation="[980, 0]"
+            width="940"
             height="1080"
-            color="#CC000000" />
+            color="#0A1628FF" />
 
         <!-- Poster grande -->
         <Poster
@@ -24,8 +24,8 @@
             height="450"
             loadWidth="300"
             loadHeight="450"
-            loadingBitmapUri="pkg:/images/loading_poster.png"
-            failedBitmapUri="pkg:/images/loading_poster.png" />
+            loadingBitmapUri="pkg:/images/channel-poster-540x405.png"
+            failedBitmapUri="pkg:/images/channel-poster-540x405.png" />
 
         <!-- Título -->
         <Label
@@ -34,7 +34,7 @@
             width="510"
             height="120"
             font="font:LargeBoldSystemFont"
-            color="#FFFFFFFF"
+            color="#F7F7F2FF"
             wrap="true"
             maxLines="3" />
 
@@ -44,7 +44,7 @@
             translation="[1380, 210]"
             width="510"
             font="font:MediumSystemFont"
-            color="#FFD700FF" />
+            color="#F5C518FF" />
 
         <!-- Fecha de estreno -->
         <Label
@@ -52,7 +52,7 @@
             translation="[1380, 260]"
             width="510"
             font="font:SmallSystemFont"
-            color="#AAAAААFF" />
+            color="#8A95A3FF" />
 
         <!-- Separador -->
         <Rectangle
@@ -60,7 +60,7 @@
             translation="[1060, 530]"
             width="830"
             height="2"
-            color="#555555FF" />
+            color="#1E2D45FF" />
 
         <!-- Overview -->
         <Label
@@ -68,7 +68,7 @@
             translation="[1060, 550]"
             width="830"
             font="font:SmallSystemFont"
-            color="#DDDDDDFF"
+            color="#8A95A3FF"
             wrap="true"
             maxLines="9" />
 
@@ -78,7 +78,7 @@
             translation="[1060, 950]"
             width="280"
             height="50"
-            color="#E50914FF" />
+            color="#1D6AE5FF" />
         <Label
             id="playBtn"
             translation="[1070, 957]"
@@ -86,7 +86,7 @@
             horizAlign="center"
             font="font:MediumBoldSystemFont"
             color="#FFFFFFFF"
-            text="▶  Ver Película" />
+            text="Ver Película" />
 
         <!-- Instrucción -->
         <Label
@@ -95,7 +95,7 @@
             width="830"
             horizAlign="center"
             font="font:SmallSystemFont"
-            color="#888888FF"
+            color="#5A6A7AFF"
             text="OK: Ver  |  BACK: Regresar" />
 
         <!-- Animación slide-in -->
@@ -103,7 +103,7 @@
             <Vector2DFieldInterpolator
                 id="slideInterp"
                 key="[0.0, 1.0]"
-                keyValue="[[1920, 0], [1000, 0]]"
+                keyValue="[[1920, 0], [980, 0]]"
                 fieldToInterp="panelBg.translation" />
         </Animation>
     </children>

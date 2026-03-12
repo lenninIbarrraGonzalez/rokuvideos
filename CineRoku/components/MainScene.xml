@@ -14,7 +14,7 @@
             id="background"
             width="1920"
             height="1080"
-            color="#000000FF" />
+            color="#070B14FF" />
 
         <!-- Barra de categorías -->
         <CategoryBar id="categoryBar" translation="[0, 0]" />
@@ -30,7 +30,7 @@
             font="font:MediumBoldSystemFont" />
 
         <!-- Grid de películas (desplazado para dar espacio a CategoryBar) -->
-        <MovieGrid id="movieGrid" translation="[0, 55]" />
+        <MovieGrid id="movieGrid" translation="[0, 90]" />
 
         <!-- Panel de detalle (oculto inicialmente) -->
         <MovieDetailPanel id="detailPanel" visible="false" />

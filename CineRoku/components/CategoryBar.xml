@@ -11,49 +11,49 @@
             id="barBg"
             translation="[0, 0]"
             width="1920"
-            height="50"
-            color="#1A1A1AFF" />
+            height="85"
+            color="#0E1520FF" />
 
         <!-- Category tab labels - positioned programmatically -->
         <Label
             id="tab0"
-            translation="[30, 10]"
+            translation="[60, 32]"
             width="200"
             horizAlign="center"
             font="font:MediumBoldSystemFont"
-            color="#FFFFFFFF"
+            color="#F7F7F2FF"
             text="Popular" />
         <Label
             id="tab1"
-            translation="[250, 10]"
+            translation="[280, 32]"
             width="230"
             horizAlign="center"
             font="font:MediumBoldSystemFont"
-            color="#888888FF"
+            color="#8A95A3FF"
             text="Mejor Valoradas" />
         <Label
             id="tab2"
-            translation="[500, 10]"
+            translation="[530, 32]"
             width="190"
             horizAlign="center"
             font="font:MediumBoldSystemFont"
-            color="#888888FF"
+            color="#8A95A3FF"
             text="Estrenos" />
         <Label
             id="tab3"
-            translation="[710, 10]"
+            translation="[740, 32]"
             width="170"
             horizAlign="center"
             font="font:MediumBoldSystemFont"
-            color="#888888FF"
+            color="#8A95A3FF"
             text="Próximos" />
 
         <!-- Focus indicator -->
         <Rectangle
             id="focusBar"
-            translation="[30, 46]"
+            translation="[60, 81]"
             width="200"
             height="4"
-            color="#E50914FF" />
+            color="#E8B45CFF" />
     </children>
 </component>

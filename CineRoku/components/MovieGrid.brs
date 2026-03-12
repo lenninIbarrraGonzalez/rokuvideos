@@ -1,13 +1,10 @@
 sub init()
     m.posterGrid = m.top.FindNode("posterGrid")
     m.posterGrid.ObserveField("itemSelected", "onItemSelected")
-    m.top.ObserveField("focusedChild", "onFocusedChild")
 end sub
 
-sub onFocusedChild()
-    if m.top.hasFocus() or m.top.isInFocusChain() then
-        m.posterGrid.SetFocus(true)
-    end if
+sub onFocusPosterGrid()
+    m.posterGrid.SetFocus(true)
 end sub
 
 sub onContentChange()

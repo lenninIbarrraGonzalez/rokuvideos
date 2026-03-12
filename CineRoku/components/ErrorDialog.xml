@@ -14,7 +14,7 @@
             id="overlay"
             width="1920"
             height="1080"
-            color="#88000000" />
+            color="#070B14CC" />
 
         <!-- Dialog box -->
         <Rectangle
@@ -22,7 +22,7 @@
             translation="[560, 340]"
             width="800"
             height="300"
-            color="#1A1A1AFF" />
+            color="#0E1520FF" />
 
         <!-- Error icon + title -->
         <Label
@@ -40,7 +40,7 @@
             width="680"
             horizAlign="center"
             font="font:MediumSystemFont"
-            color="#DDDDDDFF"
+            color="#8A95A3FF"
             wrap="true"
             maxLines="3"
             text="" />
@@ -51,7 +51,7 @@
             translation="[660, 560]"
             width="200"
             height="50"
-            color="#E50914FF" />
+            color="#1D6AE5FF" />
         <Label
             id="retryBtn"
             translation="[670, 567]"
@@ -66,7 +66,7 @@
             translation="[900, 560]"
             width="200"
             height="50"
-            color="#333333FF" />
+            color="#1E2D45FF" />
         <Label
             id="cancelBtn"
             translation="[910, 567]"

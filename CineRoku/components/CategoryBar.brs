@@ -6,10 +6,10 @@ end sub
 
 ' Retorna la posición X de cada tab
 function getTabX(idx as integer) as integer
-    if idx = 0 then return 30
-    if idx = 1 then return 250
-    if idx = 2 then return 500
-    return 710
+    if idx = 0 then return 60
+    if idx = 1 then return 280
+    if idx = 2 then return 530
+    return 740
 end function
 
 ' Retorna el ancho del indicador de foco para cada tab
@@ -55,10 +55,10 @@ sub setTabActive(idx as integer, active as boolean)
         tabNode.color = &hFFFFFFFF
         tabX = getTabX(idx)
         tabW = getTabWidth(idx)
-        focusBar.translation = [tabX, 46]
+        focusBar.translation = [tabX, 81]
         focusBar.width = tabW
     else
-        tabNode.color = &h888888FF
+        tabNode.color = &h8A95A3FF
     end if
 end sub
 

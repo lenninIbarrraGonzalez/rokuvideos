@@ -4,6 +4,7 @@
         <field id="content" type="node" onChange="onContentChange" />
         <field id="selectedMovie" type="assocarray" />
         <field id="loadMore" type="boolean" value="false" />
+        <field id="focusPosterGrid" type="boolean" value="false" onChange="onFocusPosterGrid" />
     </interface>
 
     <script type="text/brightscript" uri="pkg:/components/MovieGrid.brs" />
@@ -11,13 +12,11 @@
     <children>
         <PosterGrid
             id="posterGrid"
-            translation="[30, 40]"
+            translation="[60, 50]"
             basePosterSize="[170, 255]"
             numColumns="8"
             itemSpacing="[15, 20]"
             posterDisplayMode="scaleToFill"
-            drawFocusFeedback="true"
-            focusBitmapUri="pkg:/images/focus_hd.png"
-            focusFootprintBitmapUri="pkg:/images/focus_hd.png" />
+            drawFocusFeedback="true" />
     </children>
 </component>

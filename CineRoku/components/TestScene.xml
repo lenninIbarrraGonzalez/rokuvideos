@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="TestScene" extends="Scene">
+    <!-- Test framework -->
+    <script type="text/brightscript" uri="pkg:/tests/TestRunner.brs" />
+    <!-- Source files under test (only files with no init() or only pure functions) -->
+    <script type="text/brightscript" uri="pkg:/components/config/app.brs" />
+    <!-- Test suites -->
+    <script type="text/brightscript" uri="pkg:/tests/unit/FormatFloatTests.brs" />
+    <script type="text/brightscript" uri="pkg:/tests/unit/GetApiKeyTests.brs" />
+    <script type="text/brightscript" uri="pkg:/tests/unit/CategoryBarTests.brs" />
+    <script type="text/brightscript" uri="pkg:/tests/unit/MovieGridTests.brs" />
+    <script type="text/brightscript" uri="pkg:/tests/unit/ErrorDialogTests.brs" />
+    <script type="text/brightscript" uri="pkg:/tests/unit/FetchCategoryTaskTests.brs" />
+    <script type="text/brightscript" uri="pkg:/tests/unit/SearchTaskTests.brs" />
+    <script type="text/brightscript" uri="pkg:/tests/unit/MainScenePaginationTests.brs" />
+    <!-- Runner (must be last: its init() is the entry point) -->
+    <script type="text/brightscript" uri="pkg:/tests/TestScene.brs" />
+    <children>
+        <Label
+            id="statusLabel"
+            translation="[60, 60]"
+            text="Running tests..."
+            font="font:MediumBoldSystemFont"
+            color="#FFFFFFFF" />
+    </children>
+</component>

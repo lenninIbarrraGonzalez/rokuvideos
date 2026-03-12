@@ -1,0 +1,23 @@
+{
+    "ropm": {
+        "rootDir": "./"
+    },
+    "name": "cineroku",
+    "version": "1.0.0",
+    "description": "",
+    "main": "index.js",
+    "scripts": {
+        "test": "echo \"Error: no test specified\" && exit 1"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "type": "commonjs",
+    "dependencies": {
+        "rooibos": "^1.0.0-beta.4",
+        "rooibos-roku": "^5.15.7"
+    },
+    "devDependencies": {
+        "brighterscript": "^0.70.3"
+    }
+}
