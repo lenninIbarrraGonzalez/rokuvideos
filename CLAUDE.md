@@ -1,7 +1,7 @@
 # CineRoku — Contexto de Proyecto
 
 ## Dispositivo Roku
-- **IP**: 192.168.2.5
+- **IP**: 192.168.2.7
 - **Credenciales dev**: usuario `rokudev`, password en settings.json
 - **MCP Server**: `roku-dev` (node /home/satanas/roku-mcp/dist/index.js)
 
